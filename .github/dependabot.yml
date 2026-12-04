@@ -4,7 +4,21 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
     groups:
+      # A new ruff, ty or mypy version often needs code changes before lint passes. In a group of
+      # their own, they don't hold back the other dev updates.
+      linters:
+        patterns:
+          - "ruff"
+          - "ty"
+          - "mypy"
+          - "django-stubs"
       dev-dependencies:
         dependency-type: "development"
       production-dependencies:
@@ -14,6 +28,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
     groups:
       actions:
         patterns:
