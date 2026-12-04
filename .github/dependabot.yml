@@ -23,6 +23,12 @@ updates:
         dependency-type: "development"
       production-dependencies:
         dependency-type: "production"
+      # Groups without applies-to cover version updates only. Without this group, each security
+      # update opens a pull request of its own.
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
