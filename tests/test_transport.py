@@ -14,9 +14,9 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from celery.bootsteps import (
-    CLOSE,  # type: ignore[attr-defined]  # ty: ignore[unresolved-import]
-    RUN,  # type: ignore[attr-defined]  # ty: ignore[unresolved-import]
-    TERMINATE,  # type: ignore[attr-defined]  # ty: ignore[unresolved-import]
+    CLOSE,  # type: ignore[attr-defined]  # ty: ignore[import-not-found]
+    RUN,  # type: ignore[attr-defined]  # ty: ignore[import-not-found]
+    TERMINATE,  # type: ignore[attr-defined]  # ty: ignore[import-not-found]
 )
 from kombu import Exchange, Queue
 from kombu.exceptions import InconsistencyError, OperationalError

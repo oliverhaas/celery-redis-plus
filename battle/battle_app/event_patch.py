@@ -81,4 +81,4 @@ def install() -> None:
         return
     EventDispatcher.send = _send  # ty: ignore[invalid-assignment]
     EventDispatcher.flush = _flush  # ty: ignore[invalid-assignment]
-    EventDispatcher._battle_patched = True  # ty: ignore[unresolved-attribute]
+    EventDispatcher._battle_patched = True  # ty: ignore[missing-attribute]

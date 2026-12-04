@@ -84,14 +84,14 @@ if TYPE_CHECKING:
 import logging
 
 from celery.bootsteps import (
-    CLOSE,  # type: ignore[attr-defined]  # ty: ignore[unresolved-import]
-    TERMINATE,  # type: ignore[attr-defined]  # ty: ignore[unresolved-import]
+    CLOSE,  # type: ignore[attr-defined]  # ty: ignore[missing-module-member]
+    TERMINATE,  # type: ignore[attr-defined]  # ty: ignore[missing-module-member]
 )
 from celery.signals import worker_ready, worker_shutdown
 from kombu.exceptions import InconsistencyError, VersionMismatch
 from kombu.transport import virtual
 from kombu.transport.base import (
-    to_rabbitmq_queue_arguments,  # type: ignore[attr-defined]  # ty: ignore[unresolved-import]
+    to_rabbitmq_queue_arguments,  # type: ignore[attr-defined]  # ty: ignore[missing-module-member]
 )
 from kombu.utils.compat import register_after_fork
 from kombu.utils.encoding import bytes_to_str
@@ -397,7 +397,7 @@ class GlobalKeyPrefixMixin:
 
     def parse_response(self, connection: Any, command_name: str, **options: Any) -> Any:
         """Parse a response from the Redis server."""
-        ret = super().parse_response(connection, command_name, **options)  # type: ignore[misc]  # ty: ignore[unresolved-attribute]
+        ret = super().parse_response(connection, command_name, **options)  # type: ignore[misc]  # ty: ignore[missing-attribute]
         if command_name == "BZMPOP" and ret:
             # BZMPOP returns (key, [(member, score), ...])
             key, members = ret
@@ -408,12 +408,12 @@ class GlobalKeyPrefixMixin:
         return ret
 
     def execute_command(self, *args: Any, **kwargs: Any) -> Any:
-        return super().execute_command(*self._prefix_args(list(args)), **kwargs)  # type: ignore[misc]  # ty: ignore[unresolved-attribute]
+        return super().execute_command(*self._prefix_args(list(args)), **kwargs)  # type: ignore[misc]  # ty: ignore[missing-attribute]
 
     def pipeline(self, transaction: bool = True, shard_hint: Any = None) -> PrefixedRedisPipeline:
         return PrefixedRedisPipeline(
-            self.connection_pool,  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
-            self.response_callbacks,  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+            self.connection_pool,  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+            self.response_callbacks,  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
             transaction,
             shard_hint,
             global_keyprefix=self.global_keyprefix,
@@ -457,7 +457,7 @@ class QoS(virtual.QoS):
     since messages are already persisted in Redis at publish time.
     """
 
-    channel: Channel  # Narrow type from base class for our custom Channel
+    channel: Channel  # ty: ignore[incompatible-mutable-override]  # Narrow type from base class for our custom Channel
     restore_at_shutdown = True
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
@@ -909,7 +909,7 @@ class Channel(virtual.Channel):
 
     QoS = QoS
     # qos is inherited from base class and will be an instance of our QoS
-    connection: Transport  # Narrow type from base class for our custom Transport
+    connection: Transport  # ty: ignore[incompatible-mutable-override]  # Narrow type from base class for our custom Transport
 
     _client: Any = None
     supports_fanout = True
@@ -2441,7 +2441,7 @@ class Transport(virtual.Transport):
     Channel = Channel
 
     #: Seconds BZMPOP and XREAD block on the server while a poll is outstanding.
-    blocking_timeout = DEFAULT_BLOCKING_TIMEOUT
+    blocking_timeout: float = DEFAULT_BLOCKING_TIMEOUT
 
     #: kombu's sleep between unsuccessful polls, disabled as in kombu's own Redis
     #: transport: a sleep on top of a blocking read delays a reply already on its way.
@@ -2449,7 +2449,7 @@ class Transport(virtual.Transport):
     default_port = DEFAULT_PORT
     driver_type = _client_lib_name or "redis"
     driver_name = _client_lib_name or "redis"
-    cycle: MultiChannelPoller
+    cycle: MultiChannelPoller  # ty: ignore[incompatible-attribute-override]
 
     #: Flag indicating this transport supports native delayed delivery
     supports_native_delayed_delivery = True
@@ -2526,7 +2526,7 @@ class Transport(virtual.Transport):
         loop.call_repeatedly(DEFAULT_REQUEUE_CHECK_INTERVAL, cycle.maybe_enqueue_due_messages)
 
         # Heartbeat to keep in-flight messages alive
-        visibility_timeout = connection.client.transport_options.get("visibility_timeout", DEFAULT_VISIBILITY_TIMEOUT)  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+        visibility_timeout = connection.client.transport_options.get("visibility_timeout", DEFAULT_VISIBILITY_TIMEOUT)  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
         loop.call_repeatedly(visibility_timeout / 3, cycle.maybe_update_messages_index)
 
         # Store loop for dynamic timer registration (queue TTL refresh)
@@ -2538,6 +2538,6 @@ class Transport(virtual.Transport):
         # when a queue happened to be declared later at runtime.
         cycle._update_expires_timer()
 
-    def on_readable(self, fileno: int) -> Any:  # type: ignore[override]  # ty: ignore[invalid-method-override]
+    def on_readable(self, fileno: int) -> Any:  # type: ignore[override]  # ty: ignore[incompatible-method-override]
         """Handle AIO event for one of our file descriptors."""
         return self.cycle.on_readable(fileno)
