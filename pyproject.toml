@@ -49,9 +49,9 @@ dev = [
   "pytest-cov==7.1.0",
   "pytest-xdist>=3.8.0",
   "redis[hiredis]==8.2.1",
-  "ruff==0.17.7",
+  "ruff==0.17.8",
   "testcontainers==4.15.0",
-  "ty==1.4.0",
+  "ty==1.5.0",
   "valkey[libvalkey]==6.2.0",
 ]
 docs = ["mkdocs==1.6.1", "mkdocs-material==9.8.3", "mike==2.2.0"]
